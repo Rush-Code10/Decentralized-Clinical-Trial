@@ -71,3 +71,68 @@ python -m clinical_trial.simulation *> logs\simulation.log
 
 - `clinical_trial/messages.py` builds protobuf message classes dynamically at runtime so the system still uses Protocol Buffers even when `protoc` is unavailable locally.
 - The blockchain layer is a mock chain rather than a Hardhat/Ganache dependency so the prototype remains self-contained while still enforcing smart-contract-like state transitions and event subscriptions.
+
+## Web Dashboard
+
+A browser-based dashboard is included to make the decentralized workflow easier to understand visually.
+
+Run it with:
+
+```powershell
+python -m clinical_trial.dashboard
+```
+
+Then open:
+
+```text
+http://127.0.0.1:8080
+```
+
+The dashboard provides:
+
+- a system snapshot with active, failed, and revoked node counts
+- a convergence chart based on researcher-visible average loss
+- an event-volume chart for gossip, Krum, validation, replication, failures, and consent enforcement
+- a node health table with final loss, checkpoint hash, failed peers, and revoked peers
+- top gossip edges and Krum winner frequency
+- a recent event feed from the simulation log
+- a `Run Fresh Simulation` button that launches a new local simulation and streams the resulting log into the dashboard
+
+## Interactive Graph UI
+
+For a richer interactive web experience with plotted patient nodes and gossip topology, run the Streamlit app:
+
+```powershell
+streamlit run clinical_trial/ui.py
+```
+
+The Streamlit UI includes:
+
+- an interactive node topology graph built from the real simulation log
+- hoverable patient nodes with status, loss, checkpoint, failed peers, and revoked peers
+- visual distinction between active, failed, revoked, Byzantine, and dropout nodes
+- convergence and event-volume graphs using Plotly
+- node health, gossip-edge, validator, and Krum winner tables
+- a sidebar control panel for choosing logs and starting a fresh simulation
+
+## Flask Interactive UI
+
+If you want a browser app without Streamlit, use the Flask control-room interface:
+
+```powershell
+python webapp.py
+```
+
+Then open:
+
+```text
+http://127.0.0.1:5000
+```
+
+This Flask UI includes:
+
+- an interactive node topology using `vis-network`
+- plotted convergence and event charts using Plotly
+- live log-backed tables for node health, validator pressure, and Krum winners
+- a simulation run button that starts a fresh background run
+- log selection so you can inspect baseline or newly generated runs
